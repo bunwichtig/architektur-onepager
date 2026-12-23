@@ -1,0 +1,24 @@
+---
+key: process
+---
+{%- set T = t[lang] -%}{%- set P = T.process -%}
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">{{ P.eyebrow }}</span>
+    <h1>{{ P.h1 }}</h1>
+    <p class="lead">{{ P.lead }}</p>
+    <ol class="steps mt">{% for s in P.steps %}<li><h3>{{ s[0] }}</h3><p>{{ s[1] }}</p></li>{% endfor %}</ol>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap narrow">
+    <h2>{{ P.faqTitle }}</h2>
+    {%- for f in P.faq %}
+    <details class="faq"><summary>{{ f[0] }}</summary><p>{{ f[1] }}</p></details>
+    {%- endfor %}
+  </div>
+</section>
+{% include "partials/cta.njk" %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in P.faq %}{"@type":"Question","name":{{ f[0] | json | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ f[1] | json | safe }}}}{{ "," if not loop.last }}{% endfor %}]}
+</script>

@@ -1,0 +1,90 @@
+---
+permalink: /admin/config.yml
+eleventyExcludeFromCollections: true
+---
+# Erzeugt aus src/admin/config.yml.njk mit den Werten aus src/_data/site.json
+backend:
+  name: github
+  repo: {{ site.cms.repo }}
+  branch: {{ site.cms.branch }}
+{%- if site.cms.authUrl %}
+  base_url: {{ site.cms.authUrl }}
+{%- endif %}
+  commit_messages:
+    create: "Inhalt: {{ '{{collection}}' }} „{{ '{{slug}}' }}“ angelegt"
+    update: "Inhalt: {{ '{{collection}}' }} „{{ '{{slug}}' }}“ geändert"
+    delete: "Inhalt: {{ '{{collection}}' }} „{{ '{{slug}}' }}“ gelöscht"
+    uploadMedia: "Bild hochgeladen: {{ '{{path}}' }}"
+    deleteMedia: "Bild gelöscht: {{ '{{path}}' }}"
+local_backend: true
+locale: de
+site_url: {{ "/" | absUrl }}
+display_url: {{ "/" | absUrl }}
+media_folder: src/assets/img/uploads
+public_folder: /assets/img/uploads
+
+collections:
+  - name: projekte
+    label: Projekte
+    label_singular: Projekt
+    folder: src/projekte
+    create: true
+    slug: "{{ '{{slug}}' }}"
+    extension: md
+    format: frontmatter
+    summary: "{{ '{{title}}' }} ({{ '{{year}}' }})"
+    sortable_fields: [order, year, title]
+    fields:
+      - { name: title, label: "Titel (Deutsch)", widget: string }
+      - { name: title_en, label: "Titel (Englisch)", widget: string, required: false }
+      - name: category
+        label: Bereich
+        widget: select
+        options:
+          - { label: Sanierung, value: sanierung }
+          - { label: Neubau, value: neubau }
+          - { label: Landschaftsgestaltung, value: landschaft }
+      - { name: location, label: Ort, widget: string }
+      - { name: year, label: Jahr, widget: number, value_type: int }
+      - { name: order, label: "Reihenfolge (1 = ganz vorne)", widget: number, value_type: int, default: 10 }
+      - { name: summary, label: "Kurzbeschreibung (Deutsch)", widget: string }
+      - { name: summary_en, label: "Kurzbeschreibung (Englisch)", widget: string, required: false }
+      - name: images
+        label: Bilder
+        label_singular: Bild
+        widget: list
+        hint: "Das erste Bild ist das Titelbild. Bitte nur eigene Fotos oder Fotos mit Nutzungsrecht."
+        fields:
+          - { name: src, label: Bild, widget: image }
+          - { name: alt, label: "Bildbeschreibung (für Blinde und Google)", widget: string }
+      - { name: body, label: "Text (Deutsch)", widget: markdown }
+      - { name: body_en, label: "Text (Englisch)", widget: text, required: false }
+
+  - name: einstellungen
+    label: Einstellungen
+    files:
+      - name: site
+        label: Kontaktdaten und Design
+        file: src/_data/site.json
+        format: json
+        fields:
+          - { name: demo, label: "Musterseite (Hinweis oben, nicht bei Google)", widget: boolean }
+          - { name: name, label: Name, widget: string }
+          - name: business
+            label: Tätigkeit
+            widget: object
+            fields:
+              - { name: de, label: Deutsch, widget: string }
+              - { name: en, label: Englisch, widget: string }
+          - { name: email, label: E-Mail, widget: string }
+          - { name: phone, label: "Telefon für Links (international, z. B. +493841123456)", widget: string }
+          - { name: phoneDisplay, label: "Telefon (Anzeige)", widget: string }
+          - { name: street, label: "Straße und Hausnummer", widget: string }
+          - { name: zip, label: PLZ, widget: string }
+          - { name: city, label: Ort, widget: string }
+          - { name: vatId, label: "USt-IdNr. oder Steuernummer", widget: string, required: false }
+          - { name: formEndpoint, label: "Formular-Adresse (z. B. Formspree)", widget: string, required: false }
+          - name: design
+            label: Design
+            widget: select
+            options: [{% for d in designs %}{ label: "{{ d.de[0] }}", value: {{ d.id }} }{{ ", " if not loop.last }}{% endfor %}]

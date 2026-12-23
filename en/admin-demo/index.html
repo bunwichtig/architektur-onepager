@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-design="natur" data-hero="split" data-projects="cards">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin (test mode) · Vorname Nachname</title>
+<meta name="description" content="Upload projects and view requests in test mode.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://bunwichtig.github.io/architektur-onepager/en/admin-demo/">
+<link rel="alternate" hreflang="en" href="https://bunwichtig.github.io/architektur-onepager/en/admin-demo/">
+<link rel="alternate" hreflang="de" href="https://bunwichtig.github.io/architektur-onepager/verwaltung/">
+<link rel="alternate" hreflang="x-default" href="https://bunwichtig.github.io/architektur-onepager/verwaltung/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Admin (test mode)">
+<meta property="og:description" content="Upload projects and view requests in test mode.">
+<meta property="og:url" content="https://bunwichtig.github.io/architektur-onepager/en/admin-demo/">
+<meta property="og:image" content="https://bunwichtig.github.io/architektur-onepager/img/bKSOeh-_MY-1280.jpeg">
+<link rel="icon" href="/architektur-onepager/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/architektur-onepager/assets/css/site.css">
+<script>
+/* Musterseite: Design aus ?design= oder der eigenen Auswahl (nur in diesem Browser) */
+(function () {
+  var V = {"galerie":["stack","index"],"natur":["split","cards"],"beton":["split","cards"],"hanse":["split-rev","cards"],"magazin":["editorial","editorial"],"riso":["overlay","tiles"],"pavillon":["float","cards"]};
+  var q = new URLSearchParams(location.search).get('design'), s = null;
+  try { s = localStorage.getItem('v2-design'); } catch (e) {}
+  var d = V[q] ? q : (V[s] ? s : null);
+  if (V[q] && window.self === window.top) { try { localStorage.setItem('v2-design', q); } catch (e) {} }
+  if (d) { var h = document.documentElement; h.dataset.design = d; h.dataset.hero = V[d][0]; h.dataset.projects = V[d][1]; }
+})();
+</script>
+<script src="/architektur-onepager/assets/js/site.js" defer=""></script>
+</head>
+<body data-lang="en" data-demo="true" data-form-endpoint="" data-email="kontakt@example.com">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="demo-bar"><strong>Sample website: not a real business and no offer. All names and details are fictitious.</strong>
+  · <a href="/architektur-onepager/en/designs/">Design options</a>
+  · <a href="/architektur-onepager/en/admin-demo/">Try the admin area</a>
+  · <a href="/architektur-onepager/v1/">Version 1 (archive)</a></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/architektur-onepager/en/"><strong>Vorname Nachname</strong><span>Building Design · Wismar</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main menu">
+      <a href="/architektur-onepager/en/">Home</a>
+      <a href="/architektur-onepager/en/services/">Services</a>
+      <a href="/architektur-onepager/en/projects/">Projects</a>
+      <a href="/architektur-onepager/en/process/">Process</a>
+      <a href="/architektur-onepager/en/about/">About</a>
+      <a href="/architektur-onepager/en/contact/">Contact</a>
+      <a class="lang-btn" href="/architektur-onepager/verwaltung/" hreflang="de" lang="de">Deutsch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">Admin</span>
+    <h1>Admin (test mode)</h1>
+    <p class="notice warn">Test mode: everything you upload or enter here stays in this browser on this device, so you can try the workflow without credentials. For the live site there is the content editor at <a href="/architektur-onepager/admin/">/admin/</a> once login is set up (see README).</p>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-upload" aria-controls="panel-upload" aria-selected="true">Upload project</button>
+      <button role="tab" id="tab-inbox" aria-controls="panel-inbox" aria-selected="false" tabindex="-1">Requests</button>
+    </div>
+
+    <div id="panel-upload" role="tabpanel" aria-labelledby="tab-upload">
+      <div class="contact-grid">
+        <form id="upload-form" class="card">
+          <h2 class="h3">New project</h2>
+          <div class="row-2">
+            <div class="field"><label for="u-title">Titel (Deutsch) *</label><input id="u-title" name="title" required=""></div>
+            <div class="field"><label for="u-title-en">Title (English)</label><input id="u-title-en" name="title_en"></div>
+          </div>
+          <div class="row-3">
+            <div class="field"><label for="u-cat">Type</label>
+              <select id="u-cat" name="category"><option value="neubau">New build</option><option value="sanierung">Renovation</option><option value="landschaft">Landscape design</option></select></div>
+            <div class="field"><label for="u-loc">Place</label><input id="u-loc" name="location" value="Wismar"></div>
+            <div class="field"><label for="u-year">Year</label><input id="u-year" name="year" type="number" min="1990" max="2100"></div>
+          </div>
+          <div class="field"><label for="u-sum">Kurzbeschreibung (Deutsch) *</label><input id="u-sum" name="summary" required="" maxlength="200"></div>
+          <div class="field"><label for="u-sum-en">Short description (English)</label><input id="u-sum-en" name="summary_en" maxlength="200"></div>
+          <div class="field"><label for="u-text">Text (Deutsch)</label><textarea id="u-text" name="body"></textarea></div>
+          <div class="field"><label for="u-text-en">Text (English)</label><textarea id="u-text-en" name="body_en"></textarea></div>
+          <div class="field">
+            <label for="u-img">Images (the first is the cover) *</label>
+            <input id="u-img" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple="" required="">
+            <p class="hint">Photos are resized to 1600 px and saved without metadata (e.g. GPS location).</p>
+            <div class="thumbs" id="u-preview"></div>
+          </div>
+          <div class="btn-row"><button class="btn" type="submit">Save project</button></div>
+          <p id="upload-result" class="notice" role="status" hidden=""></p>
+        </form>
+        <div>
+          <h2 class="h3">Uploaded test projects</h2>
+          <p class="muted">They appear at the top of the projects page in this browser.</p>
+          <div id="local-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-inbox" role="tabpanel" aria-labelledby="tab-inbox" hidden="">
+      <p class="muted">Requests from the contact form while no form service is set up. Later they arrive by email.</p>
+      <div class="btn-row">
+        <button class="btn" type="button" id="inbox-download">Download as text file</button>
+        <button class="btn ghost" type="button" id="inbox-clear">Delete all</button>
+      </div>
+      <div id="inbox" class="mt"></div>
+    </div>
+  </div>
+</section>
+<script id="admin-i18n" type="application/json">{"saved":"Saved. The project is now on the projects page.","failed":"Saving failed","none":"Nothing uploaded yet.","noInbox":"No requests yet. Try the contact form.","view":"View","delete":"Delete","confirmDelete":"Delete project?","confirmClear":"Delete all requests?","images":"images","preview":"/architektur-onepager/en/projects/preview/","cols":["Date","Name","Contact","Topic","Message"]}</script>
+<script src="/architektur-onepager/assets/js/admin-demo.js" defer=""></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>Vorname Nachname · Building Design</strong>
+      <p>Renovation, new builds and landscape design for private clients in and around Wismar.</p>
+      <address>[Straße und Hausnummer], 23966 Wismar<br>
+        <a href="tel:+4938410000000">03841 000 0000</a><br>
+        <a href="mailto:kontakt@example.com">kontakt@example.com</a></address>
+    </div>
+    <div>
+      <strong>Pages</strong>
+      <ul><li><a href="/architektur-onepager/en/">Home</a></li><li><a href="/architektur-onepager/en/services/">Services</a></li><li><a href="/architektur-onepager/en/projects/">Projects</a></li><li><a href="/architektur-onepager/en/process/">Process</a></li><li><a href="/architektur-onepager/en/about/">About</a></li><li><a href="/architektur-onepager/en/contact/">Contact</a></li></ul>
+    </div>
+    <div>
+      <strong>Legal</strong>
+      <ul>
+        <li><a href="/architektur-onepager/en/legal-notice/">Legal notice</a></li>
+        <li><a href="/architektur-onepager/en/privacy/">Privacy</a></li>
+        <li><a href="/architektur-onepager/en/image-credits/">Image credits</a></li>
+        <li><a href="/architektur-onepager/en/designs/">Design options</a></li>
+        <li><a href="/architektur-onepager/en/admin-demo/">Admin (demo)</a></li>
+      </ul>
+    </div>
+    <div class="legal">© 2026 Vorname Nachname</div>
+  </div>
+</footer>
+
+</body>
+</html>

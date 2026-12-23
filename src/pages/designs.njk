@@ -1,0 +1,32 @@
+---
+key: designs
+tkey: designsPage
+noindex: true
+demoOnly: true
+---
+{%- set T = t[lang] -%}{%- set P = T.designsPage -%}
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">{{ P.eyebrow }}</span>
+    <h1>{{ P.h1 }}</h1>
+    <p class="lead">{{ P.lead }}</p>
+    <p class="notice">{{ P.note | safe }}</p>
+    <div class="variants mt" data-chosen-label="{{ P.chosen }}">
+      {%- for v in designs %}
+      <article class="variant" data-id="{{ v.id }}">
+        <div class="frame"><iframe title="{{ v[lang][0] }}" src="{{ routes.home[lang] }}?design={{ v.id }}" loading="lazy" tabindex="-1"></iframe></div>
+        <div class="info">
+          <h2>{{ loop.index }}. {{ v[lang][0] }}</h2>
+          <p class="muted">{{ v[lang][1] }}</p>
+          <div class="swatches" aria-hidden="true">{% for c in v.colors %}<i style="background:{{ c }}"></i>{% endfor %}</div>
+          <div class="btn-row">
+            <a class="btn ghost" href="{{ routes.home[lang] }}?design={{ v.id }}">{{ P.view }}</a>
+            <button class="btn" type="button" data-pick="{{ v.id }}">{{ P.choose }}</button>
+          </div>
+          <p class="hint"><a href="{{ routes.credits[lang] }}">{{ P.creditsLink }}</a></p>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

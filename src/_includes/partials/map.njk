@@ -1,0 +1,10 @@
+<div class="map" data-map="{{ site.maps.query }}">
+  <div class="consent-box">
+    <p><strong>{{ T.map.title }}</strong></p>
+    <p>{{ T.map.text }}</p>
+    <div class="btn-row center">
+      <button class="btn" type="button" data-map-load>{{ T.map.load }}</button>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query={{ site.maps.query | urlencode }}">{{ T.map.open }}</a>
+    </div>
+  </div>
+</div>

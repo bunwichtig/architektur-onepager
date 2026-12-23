@@ -1,0 +1,45 @@
+---
+key: contact
+---
+{%- set T = t[lang] -%}{%- set P = T.contact -%}{%- set F = P.f -%}
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">{{ P.eyebrow }}</span>
+    <h1>{{ P.h1 }}</h1>
+    <p class="lead">{{ P.lead }}</p>
+    <div class="contact-grid mt">
+      <div>
+        <ul class="contact-list">
+          <li><b>{{ P.phone }}</b><a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a></li>
+          <li><b>{{ P.email }}</b><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li><b>{{ P.address }}</b><span>{{ site.street }}, {{ site.zip }} {{ site.city }}</span></li>
+        </ul>
+        {% include "partials/map.njk" %}
+        {%- if site.maps.profileUrl %}<p class="mt-s"><a href="{{ site.maps.profileUrl }}" target="_blank" rel="noopener">{{ T.map.reviews }}</a></p>{% endif %}
+      </div>
+      <form id="contact-form" class="card" method="post" action="{{ site.formEndpoint or '#' }}" novalidate
+            data-ok="{{ F.ok }}" data-fail="{{ F.fail }}" data-demo="{{ F.demo }}" data-invalid="{{ F.invalid }}" data-subject="{{ F.subject }}">
+        <div class="row-2">
+          <div class="field"><label for="f-name">{{ F.name }} <span aria-hidden="true">*</span></label><input id="f-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="f-mail">{{ F.email }} <span aria-hidden="true">*</span></label><input id="f-mail" name="email" type="email" required autocomplete="email"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label for="f-tel">{{ F.phone }}</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="f-ort">{{ F.place }}</label><input id="f-ort" name="ort" placeholder="{{ F.placePh }}"></div>
+        </div>
+        <div class="field">
+          <label for="f-thema">{{ F.topic }}</label>
+          <select id="f-thema" name="thema">{% for o in F.topics %}<option>{{ o }}</option>{% endfor %}</select>
+        </div>
+        <div class="field"><label for="f-msg">{{ F.message }} <span aria-hidden="true">*</span></label><textarea id="f-msg" name="nachricht" required placeholder="{{ F.messagePh }}"></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent"><input type="checkbox" name="einwilligung" value="ja" required> <span>{{ F.consent | safe }}</span></label>
+        <div class="btn-row">
+          <button class="btn" type="submit">{{ F.send }}</button>
+          <button class="btn ghost" type="button" id="mail-variant">{{ F.mail }}</button>
+        </div>
+        <p id="form-result" class="notice" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,98 @@
+---
+key: home
+---
+{%- set T = t[lang] -%}{%- set H = T.home -%}
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow">{{ H.eyebrow }}</span>
+      <h1>{{ H.h1 }}</h1>
+      <p class="lead">{{ H.lead }}</p>
+      <div class="btn-row">
+        <a class="btn" href="{{ routes.contact[lang] }}">{{ H.ctaPrimary }}</a>
+        <a class="btn ghost" href="{{ routes.projects[lang] }}">{{ H.ctaSecondary }}</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      {% figure "/assets/img/fotos/wismar-hafen.jpg", "", "(max-width: 820px) 100vw, 60vw", { eager: true } %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">{{ H.servicesEyebrow }}</span>
+    <h2>{{ H.servicesTitle }}</h2>
+    <div class="grid cols-3 mt">
+      {%- for s in T.services %}
+      <article class="card">
+        <div class="icon">{% set name = s.icon %}{% include "partials/icon.njk" %}</div>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.short }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+    <div class="btn-row"><a class="btn ghost" href="{{ routes.services[lang] }}">{{ H.servicesAll }}</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">{{ H.projectsEyebrow }}</span>
+    <h2>{{ H.projectsTitle }}</h2>
+    <div class="projects mt">
+      {%- for proj in collections.projects.slice(0, 3) %}{% include "partials/project-card.njk" %}{% endfor %}
+    </div>
+    <div class="btn-row"><a class="btn ghost" href="{{ routes.projects[lang] }}">{{ H.projectsAll }}</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <figure class="media portrait"><img src="/assets/img/portrait.svg" width="800" height="1000" alt="{{ T.about.portraitAlt }}" loading="lazy"></figure>
+    <div>
+      <span class="eyebrow">{{ H.aboutEyebrow }}</span>
+      <h2>{{ H.aboutTitle }}</h2>
+      <p>{{ H.aboutText }}</p>
+      <p class="muted">{{ T.about.note }}</p>
+      <a class="btn ghost" href="{{ routes.about[lang] }}">{{ H.aboutMore }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">{{ H.areaEyebrow }}</span>
+      <h2>{{ H.areaTitle }}</h2>
+      <p>{{ H.areaText }}</p>
+      <ul class="check">{% for a in site.areaServed %}<li>{{ a }}</li>{% endfor %}</ul>
+    </div>
+    {% include "partials/map.njk" %}
+  </div>
+</section>
+
+{% set ctaTitle = H.ctaTitle %}{% set ctaText = H.ctaText %}
+{% include "partials/cta.njk" %}
+
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": ("/" | absUrl) + "#business",
+  "name": site.name + " · " + site.business[lang],
+  "description": H.description,
+  "url": routes.home[lang] | absUrl,
+  "telephone": site.phone,
+  "email": site.email,
+  "address": { "@type": "PostalAddress", "postalCode": site.zip, "addressLocality": site.city, "addressRegion": site.region, "addressCountry": "DE" },
+  "geo": { "@type": "GeoCoordinates", "latitude": site.geo.lat, "longitude": site.geo.lng },
+  "areaServed": site.areaServed,
+  "knowsLanguage": ["de", "en"],
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": T.services[0].title } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": T.services[1].title } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": T.services[2].title } }
+  ]
+} | json | safe }}
+</script>

@@ -1,80 +1,75 @@
-# Bauplanung Wismar – Website-Vorlage
+# Bauplanung Wismar – Website-Vorlage (Version 2)
 
-Mehrseitige Website-Vorlage für ein Planungsbüro in Wismar (alle Namen und Daten sind Platzhalter): Sanierung, Neubau, Landschaftsgestaltung für Privatleute. Deutsch und Englisch umschaltbar, sieben Designvarianten, Projekte zum Hochladen. **Derzeit Demo mit Testdaten.**
+Mehrseitige Website-Vorlage für ein Planungsbüro in Wismar: Sanierung, Neubau, Landschaftsgestaltung für Privatleute. **Musterseite: alle Namen und Daten sind Platzhalter.**
 
-Reines HTML, CSS und JavaScript ohne Build-Schritt. Es werden keine Schriften oder Skripte von fremden Servern geladen. Ausnahmen: Google Maps, das erst nach Klick lädt, und das Redaktionssystem unter `admin/`.
+Live: <https://bunwichtig.github.io/architektur-onepager/> · Version 1 (Archiv): [`/v1/`](https://bunwichtig.github.io/architektur-onepager/v1/) und Branch `archiv-v1`
 
-## Seiten
+## Was Version 2 besser macht
 
-| Datei | Inhalt |
-|---|---|
-| `index.html` | Startseite mit Leistungen, Projekten, Einzugsgebiet und Karte |
-| `leistungen.html` | Sanierung, Neubau, Landschaftsgestaltung |
-| `projekte.html` / `projekt.html?id=…` | Projektübersicht mit Filter und Detailseiten mit Galerie |
-| `ablauf.html` | Ablauf in sechs Schritten und häufige Fragen (mit FAQ-Daten für Google) |
-| `ueber-mich.html` | Über mich |
-| `kontakt.html` | Kontaktformular, E-Mail-Variante, Karte |
-| `impressum.html`, `datenschutz.html` | Entwürfe, **vor Veröffentlichung rechtlich prüfen lassen** |
-| `bildnachweise.html` | Urheber und Lizenzen aller Fotos |
-| `designs.html` | Vorschau aller Designvarianten (nicht für Google) |
-| `verwaltung.html` | Testmodus: Projekte hochladen, Anfragen ansehen, Einrichtung (nicht für Google) |
-| `admin/` | Echtes Redaktionssystem (Decap CMS), sobald eingerichtet |
+| | Version 1 | Version 2 |
+|---|---|---|
+| Seiten | per JavaScript zusammengesetzt | fertiges HTML, funktioniert auch ohne JavaScript |
+| Sprachen | Deutsch und Englisch auf derselben Adresse | eigene Adressen (`/` und `/en/`) mit `hreflang`, besser für Google |
+| Projekte | eine Seite `projekt.html?id=…` | jede Projektseite hat eine eigene Adresse, z. B. `/projekte/giebelhaus-altstadt/` |
+| Bilder | eine Größe | AVIF, WebP und JPEG in drei Größen, ohne Metadaten |
+| Bildnachweise | per JavaScript ans Bild gesetzt | fest im HTML als `<figcaption>` |
+| Musterseite / Google | Hinweise von Hand in jeder Datei | ein Schalter: `"demo": true` in `src/_data/site.json` |
+| Sitemap | von Hand | automatisch, mit beiden Sprachen |
+| Strukturierte Daten | Unternehmen, FAQ | zusätzlich Leistungen und Brotkrumen-Navigation je Projekt |
+| Testupload | Fotos teilweise mit GPS-Daten gespeichert | Fotos werden immer ohne Metadaten neu gespeichert |
 
-## Wo steht was?
-
-- **Einstellungen und Kontaktdaten:** `assets/config.js`. Bequemer geht es über `verwaltung.html` → *Einrichtung*: ausfüllen, `config.js` herunterladen und die Datei im Repository ersetzen.
-- **Projekte:** `content/projects.json`. Bilder liegen in `assets/img/` (Testgrafiken) bzw. `assets/uploads/` (echte Uploads).
-- **Texte:** direkt in den HTML-Dateien, jeweils als Paar `<span lang="de">…</span><span lang="en">…</span>`.
-- **Designs:** Liste aller Varianten oben in `assets/site.js` (`VARIANTS`). Jede Variante wählt eine Anordnung für das Startbild (`hero`: split, split-rev, stack, overlay, float, editorial) und für die Projekte (`projects`: cards, list, tiles, index, editorial). Farben, Schriften und Details stehen in `assets/site.css` unter `html[data-design="…"]`. Für ein neues Design einen Eintrag in `VARIANTS` und einen Block in `site.css` anlegen. Es erscheint dann automatisch auf `designs.html`.
-- **Schriften:** `assets/fonts/` (Instrument Serif/Sans, Archivo, Fraunces, IBM Plex Mono, Bricolage Grotesque, Newsreader), alle unter SIL Open Font License, Lizenztexte liegen daneben.
-- **Fotos und Bildnachweise:** `assets/img/fotos/` (Beispielfotos von Wikimedia Commons, verkleinert, ohne Metadaten) und `content/credits.json` (Urheber, Lizenz, Quelle je Bild). Steht ein Bild in `credits.json`, zeigt die Seite den Nachweis automatisch am Bild an. Alle Nachweise stehen gesammelt auf `bildnachweise.html`.
-
-## Lokal ansehen
-
-Die Seite muss über einen Webserver laufen, sonst lassen sich die Projekte nicht laden:
+## Aufbau
 
 ```
-python3 -m http.server 8000
+src/                  Quelle (hier wird gearbeitet)
+  _data/site.json     Name, Kontaktdaten, Design, Musterseite ja/nein
+  _data/t.js          alle Texte, Deutsch und Englisch
+  _data/routes.json   Adressen der Seiten je Sprache
+  _data/designs.json  die sieben Designvarianten
+  _data/credits.json  Bildnachweise (Urheber, Lizenz, Quelle)
+  projekte/*.md       Projekte (ein Markdown-Datei je Projekt)
+  pages/*.njk         Seitenvorlagen (jede wird für beide Sprachen erzeugt)
+  assets/             CSS, JavaScript, Schriften, Fotos
+  admin/              Redaktionssystem (Decap CMS)
+v1/                   Archiv von Version 1 (wird nicht verändert)
+index.html, en/, …    erzeugte Website (nicht von Hand bearbeiten)
 ```
 
-Danach <http://localhost:8000> öffnen.
+Gebaut wird mit [Eleventy](https://www.11ty.dev/). GitHub Pages liefert den Branch `main` aus. Deshalb liegt die erzeugte Website im Repository. Eine GitHub Action (`.github/workflows/build.yml`) baut sie nach jeder Änderung in `src/` neu, zum Beispiel nach dem Speichern im Redaktionssystem.
 
-## Zwei Wege zum Hochladen von Projekten
+## Lokal arbeiten
 
-1. **Testmodus (sofort nutzbar):** `verwaltung.html` → *Projekt hochladen*. Die Projekte erscheinen auf der Projektseite, bleiben aber nur im eigenen Browser.
-2. **Redaktionssystem (für die echte Seite):** `admin/` mit Anmeldung über GitHub. Neue Projekte und Bilder werden direkt ins Repository gespeichert und sind danach für alle sichtbar.
-   - Lokal testen ohne Anmeldung: in einem zweiten Terminal `npx decap-server` starten, dann <http://localhost:8000/admin/> öffnen.
-   - Online braucht GitHub einen kleinen Anmeldedienst (OAuth), da GitHub Pages keinen eigenen Server hat. Kostenlos geht das zum Beispiel mit einem Cloudflare Worker (Vorlage: „decap-proxy“) oder über Netlify als Host. Die Adresse kommt in `config.js` unter `cms.authUrl`.
-   - Die Inhaberin braucht ein GitHub-Konto mit Schreibrecht auf das Repository.
+```
+npm install
+npm start          # Vorschau unter http://localhost:8080/architektur-onepager/
+npm run build      # Website erzeugen
+```
+
+## Häufige Änderungen
+
+- **Kontaktdaten, Name, Design:** `src/_data/site.json`
+- **Texte:** `src/_data/t.js`
+- **Neues Projekt:** Datei in `src/projekte/` anlegen (Vorlage: eine vorhandene kopieren) oder im Redaktionssystem
+- **Neues Design:** Eintrag in `src/_data/designs.json` (wählt Anordnung von Startbild und Projekten) und ein Block `html[data-design="…"]` in `src/assets/css/site.css`
+- **Bildnachweis für ein fremdes Foto:** Eintrag in `src/_data/credits.json`
+
+## Redaktionssystem und Testmodus
+
+- **Testmodus** (`/verwaltung/`, nur solange `demo: true`): Projekte hochladen und Anfragen ansehen, alles bleibt im eigenen Browser.
+- **Redaktionssystem** (`/admin/`): speichert Projekte und Bilder direkt im Repository, danach baut die Action die Seite neu. Für die Anmeldung über GitHub braucht es einen kleinen Anmeldedienst (OAuth), z. B. einen kostenlosen Cloudflare Worker. Dessen Adresse kommt in `site.json` unter `cms.authUrl`. Lokal ohne Anmeldung: `npm run cms` und `npm start`.
 
 ## Kontaktformular
 
-- **Ohne Formulardienst (jetzt):** Anfragen werden im Browser gespeichert und sind unter `verwaltung.html` → *Anfragen* zu sehen und als Textdatei herunterladbar.
-- **Mit Formulardienst (später):** Bei z. B. [Formspree](https://formspree.io) ein kostenloses Formular anlegen und die Adresse in `config.js` unter `formEndpoint` eintragen. Dann kommen Anfragen per E-Mail an.
-- Zusätzlich gibt es den Knopf „Lieber mit E-Mail-Programm“. Er öffnet eine vorausgefüllte E-Mail.
+Ohne Formulardienst speichert die Musterseite Anfragen nur im Browser. Für den echten Betrieb bei z. B. Formspree ein Formular anlegen und die Adresse in `site.json` unter `formEndpoint` eintragen. Zusätzlich gibt es den Knopf „Lieber mit E-Mail-Programm“.
 
-## Google-Sichtbarkeit (Checkliste)
+## Vor dem echten Start
 
-- [x] Eigene Seitentitel und Beschreibungen je Seite, mit Ort und Leistungen
-- [x] Strukturierte Daten: Unternehmen mit Einzugsgebiet (`index.html`) und FAQ (`ablauf.html`)
-- [x] `sitemap.xml` und `robots.txt`
-- [x] Schnell: keine fremden Schriften, Karte erst nach Klick
-- [ ] Eigene Domain kaufen und eintragen (`config.js`, `sitemap.xml`, `robots.txt`, `canonical`- und `og:`-Angaben in den HTML-Köpfen)
-- [ ] **Google-Unternehmensprofil** anlegen (business.google.com, kostenlos). Adresse ausblenden und „Servicegebiet: Wismar und Umgebung“ wählen. Den Link in `config.js` unter `maps.profileUrl` eintragen
-- [ ] In der Google Search Console anmelden und die Sitemap einreichen
-- [ ] Echte Fotos mit aussagekräftigen Dateinamen (z. B. `sanierung-giebelhaus-wismar.jpg`)
-- [ ] Ein Vorschaubild als JPG/PNG für das Teilen in sozialen Medien (`og:image`, derzeit SVG)
-- [ ] Kundinnen und Kunden um Google-Bewertungen bitten
-- [ ] Eintrag in Branchenverzeichnisse (Gelbe Seiten, Das Örtliche, Houzz) mit genau gleichen Kontaktdaten
+1. `src/_data/site.json`: echte Daten eintragen, `"demo": false` setzen. Damit verschwinden der Musterseiten-Hinweis, die Sperre für Google, die Designauswahl und der Testmodus.
+2. Beispielprojekte und Beispielfotos durch eigene ersetzen, Einträge in `credits.json` entfernen.
+3. Impressum und Datenschutz (`src/_includes/partials/*-de.njk`, `src/pages/imprint.njk`, `src/pages/privacy.njk`) vervollständigen und rechtlich prüfen lassen.
+4. Eigene Domain: `url` und `pathPrefix` (dann `"/"`) in `site.json` anpassen.
+5. „Architektin“ ist eine geschützte Berufsbezeichnung und wird nicht verwendet. Bauanträge brauchen je nach Vorhaben eine bauvorlageberechtigte Person.
 
-## Vor der Veröffentlichung
+## Lizenzen
 
-1. Echte Daten in `config.js` (Straße, Telefon, E-Mail, USt-IdNr.), `demo: false` setzen.
-2. Testprojekte in `content/projects.json` durch echte ersetzen. Die Beispielfotos zeigen keine Projekte von die Inhaberin: löschen und dazu die Einträge in `content/credits.json` entfernen.
-3. Impressum und Datenschutz prüfen lassen, Platzhalter in eckigen Klammern ersetzen.
-4. In allen HTML-Dateien die Zeile `<meta name="robots" content="noindex, nofollow">` unter dem Kommentar „DEMO“ entfernen, damit Google die Seite aufnimmt.
-5. Hinweis zur Berufsbezeichnung: „Architektin“ ist geschützt und wird nicht verwendet. Bauanträge brauchen je nach Vorhaben eine bauvorlageberechtigte Person.
-
-## Veröffentlichen
-
-GitHub Pages: *Settings → Pages → Deploy from a branch → `main` / root*.
+Schriften: SIL Open Font License (Lizenztexte in `src/assets/fonts/`). Fotos: siehe Seite Bildnachweise (CC BY / CC BY-SA, bearbeitete Fassungen unter derselben Lizenz).

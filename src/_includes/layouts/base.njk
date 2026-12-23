@@ -1,0 +1,53 @@
+{%- set T = t[lang] -%}
+{%- set other = "en" if lang == "de" else "de" -%}
+{%- set altUrl = altUrl or (routes[key][other] if key and routes[key] else ("/en/" if lang == "de" else "/")) -%}
+{%- set selfUrl = page.url -%}
+{%- set dm = designMap[site.design] or designMap.natur -%}
+<!doctype html>
+<html lang="{{ lang }}" data-design="{{ site.design }}" data-hero="{{ dm[0] }}" data-projects="{{ dm[1] }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}{% if not noSuffix %} · {{ site.name }}{% endif %}</title>
+<meta name="description" content="{{ description or T.home.description }}">
+{%- if site.demo or noindex %}
+<meta name="robots" content="noindex, nofollow">
+{%- endif %}
+<link rel="canonical" href="{{ selfUrl | absUrl }}">
+{%- if not noAlternate %}
+<link rel="alternate" hreflang="{{ lang }}" href="{{ selfUrl | absUrl }}">
+<link rel="alternate" hreflang="{{ other }}" href="{{ altUrl | absUrl }}">
+<link rel="alternate" hreflang="x-default" href="{{ (selfUrl if lang == 'de' else altUrl) | absUrl }}">
+{%- endif %}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{ 'de_DE' if lang == 'de' else 'en_GB' }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description or T.home.description }}">
+<meta property="og:url" content="{{ selfUrl | absUrl }}">
+<meta property="og:image" content="{% imgAbs ogImage or '/assets/img/fotos/wismar-hafen.jpg', 1600 %}">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+{%- if site.demo %}
+<script>
+/* Musterseite: Design aus ?design= oder der eigenen Auswahl (nur in diesem Browser) */
+(function () {
+  var V = {{ designMap | json | safe }};
+  var q = new URLSearchParams(location.search).get('design'), s = null;
+  try { s = localStorage.getItem('v2-design'); } catch (e) {}
+  var d = V[q] ? q : (V[s] ? s : null);
+  if (V[q] && window.self === window.top) { try { localStorage.setItem('v2-design', q); } catch (e) {} }
+  if (d) { var h = document.documentElement; h.dataset.design = d; h.dataset.hero = V[d][0]; h.dataset.projects = V[d][1]; }
+})();
+</script>
+{%- endif %}
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body data-lang="{{ lang }}" data-demo="{{ 'true' if site.demo else 'false' }}" data-form-endpoint="{{ site.formEndpoint }}" data-email="{{ site.email }}">
+<a class="skip" href="#main">{{ T.skip }}</a>
+{% include "partials/header.njk" %}
+<main id="main">
+{% block content %}{{ content | safe }}{% endblock %}
+</main>
+{% include "partials/footer.njk" %}
+</body>
+</html>

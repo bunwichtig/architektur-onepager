@@ -1,0 +1,22 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- set keys = ["home", "services", "projects", "process", "about", "contact", "imprint", "privacy", "credits"] %}
+{%- for k in keys %}{% for l in langs %}
+  <url>
+    <loc>{{ routes[k][l] | absUrl }}</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="{{ routes[k].de | absUrl }}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ routes[k].en | absUrl }}"/>
+  </url>
+{%- endfor %}{% endfor %}
+{%- for p in collections.projects %}{% for l in langs %}
+  <url>
+    <loc>{{ (routes.projects[l] + p.fileSlug + "/") | absUrl }}</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="{{ (routes.projects.de + p.fileSlug + '/') | absUrl }}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ (routes.projects.en + p.fileSlug + '/') | absUrl }}"/>
+  </url>
+{%- endfor %}{% endfor %}
+</urlset>

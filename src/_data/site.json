@@ -1,0 +1,21 @@
+{
+  "demo": true,
+  "name": "Vorname Nachname",
+  "business": { "de": "Bauplanung", "en": "Building Design" },
+  "url": "https://bunwichtig.github.io",
+  "pathPrefix": "/architektur-onepager/",
+  "email": "kontakt@example.com",
+  "phone": "+4938410000000",
+  "phoneDisplay": "03841 000 0000",
+  "street": "[Straße und Hausnummer]",
+  "zip": "23966",
+  "city": "Wismar",
+  "region": "Mecklenburg-Vorpommern",
+  "geo": { "lat": 53.8925, "lng": 11.465 },
+  "vatId": "[USt-IdNr. oder Steuernummer]",
+  "areaServed": ["Wismar", "Insel Poel", "Klützer Winkel", "Grevesmühlen", "Neukloster", "Bad Kleinen", "Nordwestmecklenburg"],
+  "formEndpoint": "",
+  "maps": { "query": "Wismar", "profileUrl": "" },
+  "cms": { "repo": "bunwichtig/architektur-onepager", "branch": "main", "authUrl": "" },
+  "design": "natur"
+}

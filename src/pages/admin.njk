@@ -1,0 +1,80 @@
+---
+key: admin
+noindex: true
+demoOnly: true
+eleventyComputed:
+  title: "{{ 'Verwaltung (Testmodus)' if lang == 'de' else 'Admin (test mode)' }}"
+  description: "{{ 'Projekte hochladen und Anfragen ansehen im Testmodus.' if lang == 'de' else 'Upload projects and view requests in test mode.' }}"
+---
+{%- set de = lang == "de" -%}
+{%- set T = t[lang] -%}
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">{{ "Verwaltung" if de else "Admin" }}</span>
+    <h1>{{ title }}</h1>
+    <p class="notice warn">{% if de %}Testmodus: Alles, was Sie hier hochladen oder eintragen, bleibt nur in diesem Browser auf diesem Gerät. So lässt sich der Ablauf ohne Zugangsdaten ausprobieren. Für die echte Website gibt es das Redaktionssystem unter <a href="/admin/">/admin/</a>, sobald die Anmeldung eingerichtet ist (siehe README).{% else %}Test mode: everything you upload or enter here stays in this browser on this device, so you can try the workflow without credentials. For the live site there is the content editor at <a href="/admin/">/admin/</a> once login is set up (see README).{% endif %}</p>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-upload" aria-controls="panel-upload" aria-selected="true">{{ "Projekt hochladen" if de else "Upload project" }}</button>
+      <button role="tab" id="tab-inbox" aria-controls="panel-inbox" aria-selected="false" tabindex="-1">{{ "Anfragen" if de else "Requests" }}</button>
+    </div>
+
+    <div id="panel-upload" role="tabpanel" aria-labelledby="tab-upload">
+      <div class="contact-grid">
+        <form id="upload-form" class="card">
+          <h2 class="h3">{{ "Neues Projekt" if de else "New project" }}</h2>
+          <div class="row-2">
+            <div class="field"><label for="u-title">Titel (Deutsch) *</label><input id="u-title" name="title" required></div>
+            <div class="field"><label for="u-title-en">Title (English)</label><input id="u-title-en" name="title_en"></div>
+          </div>
+          <div class="row-3">
+            <div class="field"><label for="u-cat">{{ "Bereich" if de else "Type" }}</label>
+              <select id="u-cat" name="category">{% for c, label in T.cats %}<option value="{{ c }}">{{ label }}</option>{% endfor %}</select></div>
+            <div class="field"><label for="u-loc">{{ "Ort" if de else "Place" }}</label><input id="u-loc" name="location" value="Wismar"></div>
+            <div class="field"><label for="u-year">{{ "Jahr" if de else "Year" }}</label><input id="u-year" name="year" type="number" min="1990" max="2100"></div>
+          </div>
+          <div class="field"><label for="u-sum">Kurzbeschreibung (Deutsch) *</label><input id="u-sum" name="summary" required maxlength="200"></div>
+          <div class="field"><label for="u-sum-en">Short description (English)</label><input id="u-sum-en" name="summary_en" maxlength="200"></div>
+          <div class="field"><label for="u-text">Text (Deutsch)</label><textarea id="u-text" name="body"></textarea></div>
+          <div class="field"><label for="u-text-en">Text (English)</label><textarea id="u-text-en" name="body_en"></textarea></div>
+          <div class="field">
+            <label for="u-img">{{ "Bilder (das erste ist das Titelbild)" if de else "Images (the first is the cover)" }} *</label>
+            <input id="u-img" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+            <p class="hint">{{ "Fotos werden auf 1600 px verkleinert und ohne Metadaten (z. B. GPS-Standort) gespeichert." if de else "Photos are resized to 1600 px and saved without metadata (e.g. GPS location)." }}</p>
+            <div class="thumbs" id="u-preview"></div>
+          </div>
+          <div class="btn-row"><button class="btn" type="submit">{{ "Projekt speichern" if de else "Save project" }}</button></div>
+          <p id="upload-result" class="notice" role="status" hidden></p>
+        </form>
+        <div>
+          <h2 class="h3">{{ "Hochgeladene Testprojekte" if de else "Uploaded test projects" }}</h2>
+          <p class="muted">{{ "Sie erscheinen in diesem Browser oben auf der Projektseite." if de else "They appear at the top of the projects page in this browser." }}</p>
+          <div id="local-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-inbox" role="tabpanel" aria-labelledby="tab-inbox" hidden>
+      <p class="muted">{{ "Anfragen aus dem Kontaktformular, solange kein Formulardienst eingerichtet ist. Später kommen sie per E-Mail an." if de else "Requests from the contact form while no form service is set up. Later they arrive by email." }}</p>
+      <div class="btn-row">
+        <button class="btn" type="button" id="inbox-download">{{ "Als Textdatei herunterladen" if de else "Download as text file" }}</button>
+        <button class="btn ghost" type="button" id="inbox-clear">{{ "Alle löschen" if de else "Delete all" }}</button>
+      </div>
+      <div id="inbox" class="mt"></div>
+    </div>
+  </div>
+</section>
+<script id="admin-i18n" type="application/json">{{ {
+  "saved": "Gespeichert. Das Projekt steht jetzt auf der Projektseite." if de else "Saved. The project is now on the projects page.",
+  "failed": "Speichern fehlgeschlagen" if de else "Saving failed",
+  "none": "Noch nichts hochgeladen." if de else "Nothing uploaded yet.",
+  "noInbox": "Noch keine Anfragen. Probieren Sie das Kontaktformular aus." if de else "No requests yet. Try the contact form.",
+  "view": "Ansehen" if de else "View",
+  "delete": "Löschen" if de else "Delete",
+  "confirmDelete": "Projekt löschen?" if de else "Delete project?",
+  "confirmClear": "Alle Anfragen löschen?" if de else "Delete all requests?",
+  "images": "Bilder" if de else "images",
+  "preview": routes.preview[lang] | url,
+  "cols": ["Datum", "Name", "Kontakt", "Thema", "Nachricht"] if de else ["Date", "Name", "Contact", "Topic", "Message"]
+} | json | safe }}</script>
+<script src="/assets/js/admin-demo.js" defer></script>

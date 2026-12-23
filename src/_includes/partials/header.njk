@@ -1,0 +1,20 @@
+{%- set navKeys = ["home", "services", "projects", "process", "about", "contact"] -%}
+{%- if site.demo %}
+<div class="demo-bar"><strong>{{ T.demoBar }}</strong>
+  · <a href="{{ routes.designs[lang] }}">{{ T.demoLinks.designs }}</a>
+  · <a href="{{ routes.admin[lang] }}">{{ T.demoLinks.admin }}</a>
+  · <a href="/v1/">{{ T.demoLinks.v1 }}</a></div>
+{%- endif %}
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ routes.home[lang] }}"><strong>{{ site.name }}</strong><span>{{ site.business[lang] }} · {{ site.city }}</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">{{ T.menu }}</button>
+    <nav class="nav" id="nav" aria-label="{{ T.mainNav }}">
+      {%- for k in navKeys %}
+      {%- set active = (section or key) == k %}
+      <a href="{{ routes[k][lang] }}"{% if active %} aria-current="page"{% endif %}>{{ T.nav[k] }}</a>
+      {%- endfor %}
+      <a class="lang-btn" href="{{ altUrl }}" hreflang="{{ other }}" lang="{{ other }}">{{ T.switchLang }}</a>
+    </nav>
+  </div>
+</header>

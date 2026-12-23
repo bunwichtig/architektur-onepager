@@ -1,0 +1,11 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+# Musterseite: Alle Seiten tragen „noindex“, solange site.json "demo": true hat.
+# Hier wird bewusst nichts gesperrt, sonst sehen Suchmaschinen diesen Hinweis nicht.
+User-agent: *
+Allow: /
+Disallow: {{ "/admin/" | url }}
+
+Sitemap: {{ "/sitemap.xml" | absUrl }}

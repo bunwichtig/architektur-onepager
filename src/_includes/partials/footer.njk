@@ -1,0 +1,29 @@
+{%- set navKeys = ["home", "services", "projects", "process", "about", "contact"] -%}
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong>{{ site.name }} · {{ site.business[lang] }}</strong>
+      <p>{{ T.footer.tagline }}</p>
+      <address>{{ site.street }}, {{ site.zip }} {{ site.city }}<br>
+        <a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a><br>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a></address>
+    </div>
+    <div>
+      <strong>{{ T.footer.pages }}</strong>
+      <ul>{% for k in navKeys %}<li><a href="{{ routes[k][lang] }}">{{ T.nav[k] }}</a></li>{% endfor %}</ul>
+    </div>
+    <div>
+      <strong>{{ T.footer.legal }}</strong>
+      <ul>
+        <li><a href="{{ routes.imprint[lang] }}">{{ T.footer.imprint }}</a></li>
+        <li><a href="{{ routes.privacy[lang] }}">{{ T.footer.privacy }}</a></li>
+        <li><a href="{{ routes.credits[lang] }}">{{ T.footer.credits }}</a></li>
+        {%- if site.demo %}
+        <li><a href="{{ routes.designs[lang] }}">{{ T.footer.designs }}</a></li>
+        <li><a href="{{ routes.admin[lang] }}">{{ T.footer.admin }}</a></li>
+        {%- endif %}
+      </ul>
+    </div>
+    <div class="legal">© {{ build.year }} {{ site.name }}</div>
+  </div>
+</footer>

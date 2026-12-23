@@ -1,0 +1,22 @@
+---
+key: projects
+tkey: projectsPage
+---
+{%- set T = t[lang] -%}{%- set P = T.projectsPage -%}
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">{{ P.eyebrow }}</span>
+    <h1>{{ P.h1 }}</h1>
+    <p class="lead">{{ P.lead | safe }}</p>
+    <div class="filters" id="filters" role="group" aria-label="{{ P.filterLabel }}" hidden>
+      <button type="button" data-cat="alle" aria-pressed="true">{{ P.all }}</button>
+      {%- for c, label in T.cats %}
+      <button type="button" data-cat="{{ c }}" aria-pressed="false">{{ label }}</button>
+      {%- endfor %}
+    </div>
+    <div class="projects" id="project-list" data-preview="{{ routes.preview[lang] | url }}" data-demo-label="{{ P.demoUpload }}" data-cats="{{ T.cats | json }}">
+      {%- for proj in collections.projects %}{% include "partials/project-card.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% include "partials/cta.njk" %}

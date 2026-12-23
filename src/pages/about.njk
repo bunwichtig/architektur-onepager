@@ -1,0 +1,23 @@
+---
+key: about
+---
+{%- set T = t[lang] -%}{%- set P = T.about -%}
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">{{ P.eyebrow }}</span>
+      <h1>{{ site.name }}</h1>
+      <p class="lead">{{ P.lead }}</p>
+      {%- for p in P.text %}<p>{{ p }}</p>{% endfor %}
+      <p class="muted">{{ P.note }}</p>
+    </div>
+    <figure class="media portrait"><img src="/assets/img/portrait.svg" width="800" height="1000" alt="{{ P.portraitAlt }}"></figure>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <h2>{{ P.valuesTitle }}</h2>
+    <div class="grid cols-3 mt">{% for v in P.values %}<div class="card"><h3>{{ v[0] }}</h3><p>{{ v[1] }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+{% include "partials/cta.njk" %}

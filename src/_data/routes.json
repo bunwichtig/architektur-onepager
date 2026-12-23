@@ -1,0 +1,14 @@
+{
+  "home":     { "de": "/",                "en": "/en/" },
+  "services": { "de": "/leistungen/",     "en": "/en/services/" },
+  "projects": { "de": "/projekte/",       "en": "/en/projects/" },
+  "process":  { "de": "/ablauf/",         "en": "/en/process/" },
+  "about":    { "de": "/ueber-mich/",     "en": "/en/about/" },
+  "contact":  { "de": "/kontakt/",        "en": "/en/contact/" },
+  "imprint":  { "de": "/impressum/",      "en": "/en/legal-notice/" },
+  "privacy":  { "de": "/datenschutz/",    "en": "/en/privacy/" },
+  "credits":  { "de": "/bildnachweise/",  "en": "/en/image-credits/" },
+  "designs":  { "de": "/designs/",        "en": "/en/designs/" },
+  "admin":    { "de": "/verwaltung/",     "en": "/en/admin-demo/" },
+  "preview":  { "de": "/projekte/vorschau/", "en": "/en/projects/preview/" }
+}

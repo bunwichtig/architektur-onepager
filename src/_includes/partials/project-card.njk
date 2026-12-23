@@ -1,0 +1,9 @@
+{%- set pd = proj.data -%}
+<a class="project" href="{{ routes.projects[lang] }}{{ proj.fileSlug }}/" data-cat="{{ pd.category }}">
+  {% figure pd.images[0].src, pd.images[0].alt, "(max-width: 620px) 100vw, (max-width: 900px) 50vw, 400px", { links: false } %}
+  <div class="body">
+    <span class="meta">{{ t[lang].cats[pd.category] }} · {{ pd.location }} · {{ pd.year }}</span>
+    <h3>{{ pd.title_en if lang == "en" and pd.title_en else pd.title }}</h3>
+    <p>{{ pd.summary_en if lang == "en" and pd.summary_en else pd.summary }}</p>
+  </div>
+</a>

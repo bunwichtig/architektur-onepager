@@ -1,0 +1,16 @@
+---
+key: preview
+tkey: projectsPage
+section: projects
+noindex: true
+demoOnly: true
+eleventyComputed:
+  title: "{{ t[lang].projectsPage.previewTitle }}"
+---
+{%- set T = t[lang] -%}{%- set P = T.projectsPage -%}
+<article class="section">
+  <div class="wrap" id="preview" data-none="{{ P.previewNone }}" data-cats="{{ T.cats | json }}"
+       data-labels="{{ { 'location': P.location, 'year': P.year, 'type': P.type, 'back': P.back, 'demo': P.demoUpload } | json }}" data-back="{{ routes.projects[lang] | url }}">
+    <p class="muted">…</p>
+  </div>
+</article>

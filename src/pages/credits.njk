@@ -1,0 +1,28 @@
+---
+key: credits
+---
+{%- set T = t[lang] -%}{%- set P = T.credits -%}
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow">{{ P.eyebrow }}</span>
+    <h1>{{ P.h1 }}</h1>
+    <p class="lead">{{ P.lead }}</p>
+    <div class="table-wrap mt">
+      <table class="credits-table">
+        <thead><tr>{% for c in P.cols %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {%- for src, c in credits %}
+          <tr>
+            <td class="thumb">{% figure "/assets/img/" + src, c.alt, "120px", { links: false, cls: "no-credit" } %}</td>
+            <td>{{ c.alt }}<br><span class="muted">{{ c.title }}</span></td>
+            <td>{% if c.authorUrl %}<a href="{{ c.authorUrl }}" target="_blank" rel="noopener">{{ c.author }}</a>{% else %}{{ c.author }}{% endif %}</td>
+            <td><a href="{{ c.licenseUrl }}" target="_blank" rel="noopener">{{ c.license }}</a></td>
+            <td><a href="{{ c.source }}" target="_blank" rel="noopener">Wikimedia Commons</a></td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted mt">{{ P.own }}</p>
+  </div>
+</section>

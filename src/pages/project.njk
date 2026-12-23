@@ -1,0 +1,68 @@
+---
+pagination:
+  data: collections.projectPages
+  size: 1
+  alias: item
+permalink: "{{ routes.projects[item.lang] }}{{ item.slug }}/"
+section: projects
+eleventyComputed:
+  lang: "{{ item.lang }}"
+  title: "{{ item.p.data.title_en if item.lang == 'en' and item.p.data.title_en else item.p.data.title }}"
+  description: "{{ item.p.data.summary_en if item.lang == 'en' and item.p.data.summary_en else item.p.data.summary }}"
+  altUrl: "{{ routes.projects['de' if item.lang == 'en' else 'en'] }}{{ item.slug }}/"
+  ogImage: "{{ item.p.data.images[0].src }}"
+---
+{%- set T = t[lang] -%}{%- set P = T.projectsPage -%}
+{%- set pd = item.p.data -%}
+{%- set en = lang == "en" -%}
+{%- set ptitle = pd.title_en if en and pd.title_en else pd.title -%}
+{%- set nextTitle = item.next.data.title_en if en and item.next.data.title_en else item.next.data.title -%}
+{%- set prevTitle = item.prev.data.title_en if en and item.prev.data.title_en else item.prev.data.title -%}
+<article class="section">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ routes.projects[lang] }}">{{ T.nav.projects }}</a> / <span aria-current="page">{{ ptitle }}</span></nav>
+    <div class="detail-head">
+      <div>
+        <span class="eyebrow">{{ T.cats[pd.category] }}</span>
+        <h1>{{ ptitle }}</h1>
+        <p class="lead">{{ description }}</p>
+      </div>
+      <dl class="facts">
+        <div><dt>{{ P.location }}</dt><dd>{{ pd.location }}</dd></div>
+        <div><dt>{{ P.year }}</dt><dd>{{ pd.year }}</dd></div>
+        <div><dt>{{ P.type }}</dt><dd>{{ T.cats[pd.category] }}</dd></div>
+      </dl>
+    </div>
+    <div class="gallery" data-gallery data-close="{{ P.close }}">
+      {%- for img in pd.images %}
+      <a href="{% imgAbs img.src, 1600 %}" class="gallery-item" aria-label="{{ P.enlarge }} {{ loop.index }}">
+        {% figure img.src, img.alt, ("100vw" if loop.first else "(max-width: 620px) 100vw, 50vw"), { links: false, eager: loop.first } %}
+      </a>
+      {%- endfor %}
+    </div>
+    <ul class="credit-list" aria-label="{{ P.creditsTitle }}">
+      {%- for img in pd.images %}{% set c = img.src | creditFor %}{% if c %}
+      <li>{{ "Image" if en else "Bild" }} {{ loop.index }}: {{ T.photo }}: <a href="{{ c.source }}" target="_blank" rel="noopener">{{ c.author }}</a> · <a href="{{ c.licenseUrl }}" target="_blank" rel="noopener">{{ c.license }}</a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+    <div class="prose">
+      {%- if en %}{{ (pd.body_en or "") | md | safe }}{% else %}{{ item.p.templateContent | safe }}{% endif %}
+    </div>
+    <nav class="pager">
+      <a href="{{ routes.projects[lang] }}{{ item.prev.fileSlug }}/" rel="prev"><span class="muted">{{ P.prev }}</span><br>← {{ prevTitle }}</a>
+      <a href="{{ routes.projects[lang] }}{{ item.next.fileSlug }}/" rel="next"><span class="muted">{{ P.next }}</span><br>{{ nextTitle }} →</a>
+    </nav>
+  </div>
+</article>
+{% include "partials/cta.njk" %}
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": T.nav.home, "item": routes.home[lang] | absUrl },
+    { "@type": "ListItem", "position": 2, "name": T.nav.projects, "item": routes.projects[lang] | absUrl },
+    { "@type": "ListItem", "position": 3, "name": ptitle, "item": page.url | absUrl }
+  ]
+} | json | safe }}
+</script>

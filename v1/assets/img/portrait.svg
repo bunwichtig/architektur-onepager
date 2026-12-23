@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Platzhalter: Porträt folgt">
+<rect width="800" height="1000" fill="#e6e1d8"/>
+<circle cx="400" cy="400" r="150" fill="#b9ad9b"/>
+<path d="M140,1000 Q140,620 400,620 Q660,620 660,1000 Z" fill="#b9ad9b"/>
+<text x="400" y="120" font-family="Arial, Helvetica, sans-serif" font-size="30" letter-spacing="4" fill="#7c7262" text-anchor="middle">PORTRÄT FOLGT</text>
+</svg>
